@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Seguro - PIX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Topo / Header -->
+    <header class="topo">
+        <div class="container-topo">
+            <div class="logo-area">
+                <!-- Ícone Cadeado (SVG) -->
+                <svg class="icon-lock" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <h1>Pagamento Seguro</h1>
+            </div>
+            <p class="sub-text">Ambiente protegido e criptografado</p>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="checkout-container">
+        
+        <!-- Card Principal -->
+        <div class="checkout-card">
+            <div class="card-header">
+                <h2>Finalize seu pagamento</h2>
+                <p>Pagamento instantâneo via PIX</p>
+            </div>
+
+            <!-- Área do QR Code -->
+            <div class="qr-code-area">
+                <!-- IMPORTANTE: Altere o src abaixo para o caminho do seu QR Code -->
+                <img src="pix.jpg" alt="QR Code PIX" class="qr-image">
+                <p class="scan-info">Escaneie o QR Code com seu banco</p>
+            </div>
+
+            <!-- Linha Divisória -->
+            <div class="divider">
+                <span>ou copie a chave</span>
+            </div>
+
+            <!-- Área da Chave PIX -->
+            <div class="pix-key-area">
+                <label for="pixKey">Chave PIX</label>
+                <div class="input-group">
+                    <!-- IMPORTANTE: Altere o valor 'value' abaixo para a sua chave PIX -->
+                    <input type="text" id="pixKey" value="00020101021226870014br.gov.bcb.pix2565qrcode.dlocal.com/qr/25021356/v1/b9334de90531437b96bfc4116f33197a5204000053039865802BR5906DLOCAL6009SAO PAULO62070503***6304693D" readonly onclick="copyToClipboard()">
+                    <button type="button" id="copyBtn" onclick="copyToClipboard()">
+                        <span class="btn-text">Copiar chave PIX</span>
+                        <!-- Ícone de Cópia (SVG) -->
+                        <svg class="icon-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <span id="copyFeedback" class="feedback-msg">Chave copiada!</span>
+            </div>
+
+            <!-- Informações do Pagamento -->
+            <div class="payment-details">
+                <div class="product-info">
+                    <span class="label">Produto</span>
+                    <!-- IMPORTANTE: Altere o nome do produto -->
+                    <span class="value">Plano Premium - Assinatura Mensal</span>
+                </div>
+                <div class="price-info">
+                    <span class="label">Total a pagar</span>
+                    <!-- IMPORTANTE: Altere o valor -->
+                    <span class="value price">R$ 05,49</span>
+                </div>
+                <div class="status-info">
+                    <span class="status-badge">
+                        <!-- Ícone Relógio -->
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        Aguardando pagamento
+                    </span>
+                    <div class="timer" id="timer">14:59</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selo de Segurança -->
+        <div class="security-seal">
+            <div class="seal-item">
+                <!-- Ícone SSL/Cadeado -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>SSL Seguro</span>
+            </div>
+            <div class="seal-item">
+                <!-- Ícone PIX -->
+                <span style="font-weight:bold; color:#10b981;">PIX</span>
+                <span>Instantâneo</span>
+            </div>
+            <div class="seal-item">
+                <!-- Ícone Escudo -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Compra Protegida</span>
+            </div>
+            <p class="seal-text">Seu pagamento está protegido.</p>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">Termos de uso</a>
+            <span class="dot">•</span>
+            <a href="#">Política de privacidade</a>
+            <span class="dot">•</span>
+            <a href="#">Suporte 24h</a>
+        </div>
+        <p class="copyright">© 2023 Sua Empresa. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JavaScript Funcional -->
+    <script>
+        // Função para copiar a chave PIX
+        function copyToClipboard() {
+            const copyText = document.getElementById("pixKey");
+            const btnText = document.querySelector(".btn-text");
+            const feedback = document.getElementById("copyFeedback");
+            
+            // Seleciona o texto do campo
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // Para Mobile
+
+            // Copia para o clipboard usando a API moderna
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                // Feedback visual
+                feedback.classList.add("visible");
+                btnText.textContent = "Copiado!";
+                
+                // Retorna ao estado original após 2 segundos
+                setTimeout(() => {
+                    feedback.classList.remove("visible");
+                    btnText.textContent = "Copiar chave PIX";
+                }, 2000);
+            });
+        }
+
+        // Lógica do Timer (Contador Regressivo)
+        // Configuração: 15 minutos em segundos
+        let timeRemaining = 15 * 60; 
+        const timerElement = document.getElementById("timer");
+
+        const timerInterval = setInterval(() => {
+            const minutes = Math.floor(timeRemaining / 60);
+            let seconds = timeRemaining % 60;
+
+            // Adiciona zero à esquerda se for menor que 10
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            timerElement.innerText = `${minutes}:${seconds}`;
+
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                timerElement.innerText = "Expirado";
+                timerElement.style.color = "#ef4444";
+            } else {
+                timeRemaining--;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
